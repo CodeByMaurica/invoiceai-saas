@@ -4,7 +4,7 @@ Content-Type: application/json
 
 {
   "name": "Maurica Bellaphant",
-  "email": "m.bellaphant@icloud.com",
+  "email": "m.bellaphant@gmail.com",
   "password": "Password123"
 }
 
@@ -13,7 +13,7 @@ POST http://localhost:5000/api/auth/login
 Content-Type: application/json
 
 {
-  "email": "m.bellaphant@icloud.com",
+  "email": "m.bellaphant@gmail.com",
   "password": "Password123"
 }
 

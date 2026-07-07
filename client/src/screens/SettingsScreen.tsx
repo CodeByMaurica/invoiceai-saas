@@ -6,7 +6,7 @@ export default function SettingsScreen() {
   );
 
   const [businessEmail, setBusinessEmail] = useState(
-    localStorage.getItem("businessEmail") || "m.bellaphant@icloud.com"
+    localStorage.getItem("businessEmail") || "m.bellaphant@gmail.com"
   );
 
   const [phone, setPhone] = useState(
