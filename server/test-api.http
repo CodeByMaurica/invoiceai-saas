@@ -1,0 +1,81 @@
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiZW1haWwiOiJtLmJlbGxhcGhhbnRAaWNsb3VkLmNvbSIsImlhdCI6MTc4MzM4OTAwMSwiZXhwIjoxNzgzNDc1NDAxfQ.RvZJUzQNMF1gk10Rckz8A1JA405FMDIzcG17oXS1r7w
+POST http://localhost:5000/api/auth/register
+Content-Type: application/json
+
+{
+  "name": "Maurica Bellaphant",
+  "email": "m.bellaphant@icloud.com",
+  "password": "Password123"
+}
+
+###
+POST http://localhost:5000/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "m.bellaphant@icloud.com",
+  "password": "Password123"
+}
+
+###
+GET http://localhost:5000/api/dashboard
+Authorization: Bearer {{token}}
+
+###
+POST http://localhost:5000/api/clients
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "LTM AI Studio",
+  "email": "contact@ltmai.com",
+  "company": "LTM AI Studio",
+  "phone": "5152147373"
+}
+
+###
+GET http://localhost:5000/api/clients
+Authorization: Bearer {{token}}
+
+###
+POST http://localhost:5000/api/invoices
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "client_id": 2,
+  "invoice_number": "INV-001",
+  "description": "AI automation consultation and invoice system setup",
+  "amount": 500.00,
+  "status": "Pending"
+}
+
+###
+GET http://localhost:5000/api/invoices
+Authorization: Bearer {{token}}
+
+###
+PUT http://localhost:5000/api/invoices/1/status
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "status": "Paid"
+}
+
+###
+DELETE http://localhost:5000/api/invoices/1
+Authorization: Bearer {{token}}
+
+###
+GET http://localhost:5000/api/dashboard/stats
+Authorization: Bearer {{token}}
+
+###
+POST http://localhost:5000/api/ai/generate-description
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "prompt": "Website redesign for beauty salon"
+}
