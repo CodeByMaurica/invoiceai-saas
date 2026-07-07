@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import API from "../api/axios";
 
 export default function LoginScreen() {
@@ -11,45 +11,63 @@ export default function LoginScreen() {
 
   async function handleLogin(e: React.FormEvent) {
     e.preventDefault();
+    setError("");
 
     try {
-      const response = await API.post("/auth/login", {
-        email,
-        password,
-      });
+      const response = await API.post("/auth/login", { email, password });
 
       localStorage.setItem("invoiceai_token", response.data.token);
-
       navigate("/dashboard");
-    } catch (error) {
-      console.error(error);
-      setError("Login failed");
+    } catch {
+      setError("Login failed. Please check your email and password.");
     }
   }
 
   return (
-    <div>
-      <h1>InvoiceAI Login</h1>
+    <div className="auth-page">
+      <div className="auth-card">
+        <div className="auth-brand">
+          <h1>InvoiceAI</h1>
+          <p>Smart invoicing. Faster payments.</p>
+        </div>
 
-      <form onSubmit={handleLogin}>
-        <input
-          type="email"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          placeholder="Email"
-        />
+        <h2>Welcome Back</h2>
+        <p className="auth-subtitle">Login to manage your invoices and clients.</p>
 
-        <input
-          type="password"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          placeholder="Password"
-        />
+        <form onSubmit={handleLogin}>
+          <input
+            type="email"
+            placeholder="Email Address"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+          />
 
-        <button type="submit">Login</button>
+          <input
+            type="password"
+            placeholder="Password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+          />
 
-        {error && <p>{error}</p>}
-      </form>
+          {error && <p className="error-text">{error}</p>}
+
+          <button type="submit" className="auth-button">
+            Login
+          </button>
+        </form>
+
+        <p className="auth-link">
+          Don&apos;t have an account? <Link to="/register">Create one</Link>
+        </p>
+      </div>
+
+      <div className="auth-side">
+        <h1>Invoice smarter with AI.</h1>
+        <p>
+          Create clients, generate invoices, track revenue, and export branded PDFs
+          from one professional dashboard.
+        </p>
+      </div>
     </div>
   );
 }
