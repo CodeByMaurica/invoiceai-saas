@@ -39,11 +39,13 @@ export default function RegisterScreen() {
       <div className="auth-card">
         <div className="auth-brand">
           <h1>InvoiceAI</h1>
-          <p>By CodeByMaurica</p>
+          <p>ByMaurica</p>
         </div>
 
         <h2>Create Account</h2>
-        <p className="auth-subtitle">Start managing invoices like a real SaaS business.</p>
+        <p className="auth-subtitle">
+          Start managing invoices, clients, and revenue.
+        </p>
 
         <form onSubmit={handleRegister}>
           <input

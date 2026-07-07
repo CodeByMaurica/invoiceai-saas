@@ -5,7 +5,7 @@ import API from "../api/axios";
 export default function LoginScreen() {
   const navigate = useNavigate();
 
-  const [email, setEmail] = useState("m.bellaphant@icloud.com");
+  const [email, setEmail] = useState("m.bellaphant@gmail.com");
   const [password, setPassword] = useState("Password123");
   const [error, setError] = useState("");
 
