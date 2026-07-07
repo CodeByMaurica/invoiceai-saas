@@ -13,7 +13,7 @@ export function generateInvoicePDF(invoice: Invoice) {
   const darkTeal = "#006666";
   const gold = "#d4af37";
   const silver = "#c0c0c0";
-  const lightGray = "#f4f4f4";
+ 
   const white = "#ffffff";
 
   const companyName = localStorage.getItem("companyName") || "LTM AI Studio";
